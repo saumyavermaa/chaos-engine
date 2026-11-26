@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chaos Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="brand">
+            <span class="logo">⚡</span>
+            CHAOS<span>ENGINE</span>
+        </div>
+        <div id="connection" class="connection">
+            Connecting...
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+            <div class="eyebrow">FAULT INJECTION SYSTEM / V1.0</div>
+            <h1>Embrace the <span>Chaos.</span></h1>
+            <p>Break it before production does.</p>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Requests</p>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Passed Through</p>
+                <h2 id="success" class="green">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Injected Failures</p>
+                <h2 id="failures" class="red">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Timeouts</p>
+                <h2 id="timeouts" class="yellow">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Latency</p>
+                <h2 id="latency">0 ms</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Failure Rate</p>
+                <h2 id="failurePercentage" class="red">0%</h2>
+            </div>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Chaos Controls</h2>
+                    <label class="switch">
+                        <input type="checkbox" id="enabled" checked>
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <div class="control">
+                    <label>
+                        Failure Probability
+                        <span id="failureValue">30%</span>
+                    </label>
+                    <input type="range" id="failureRate"
+                           min="0" max="100" value="30">
+                </div>
+
+                <div class="control">
+                    <label>
+                        Network Latency
+                        <span id="delayValue">1000 ms</span>
+                    </label>
+                    <input type="range" id="delay"
+                           min="0" max="5000" step="100" value="1000">
+                </div>
+
+                <div class="control">
+                    <label>
+                        Timeout Probability
+                        <span id="timeoutValue">10%</span>
+                    </label>
+                    <input type="range" id="timeoutRate"
+                           min="0" max="100" value="10">
+                </div>
+
+                <label for="preset">Chaos Preset</label>
+
+                <select id="preset">
+                    <option value="custom">Custom</option>
+                    <option value="mild">Mild</option>
+                    <option value="moderate">Moderate</option>
+                    <option value="extreme">Extreme</option>
+                    <option value="slow">Slow Network</option>
+                    <option value="maintenance">Maintenance</option>
+                </select>
+
+                <button id="apply" class="primary">
+                    Apply Configuration
+                </button>
+
+                <p id="message" aria-live="polite"></p>
+
+            </div>
+
+            <div class="panel">
+
+                <h2>Request Distribution</h2>
+
+                <div class="chart-container">
+                    <div id="donut" class="donut">
+                        <div class="donut-center">
+                            <h2 id="chartTotal">0</h2>
+                            <p>Requests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span class="green">● Passed</span>
+                    <span class="red">● Failure</span>
+                    <span class="yellow">● Timeout</span>
+                    <span class="muted">● Other</span>
+                </div>
+
+                <div class="actions">
+                    <button id="reset">Reset Statistics</button>
+                    <a href="/api/report" class="button">
+                        Export CSV
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="panel testing">
+
+            <h2>API Testing Playground</h2>
+            <p>Send requests and observe how your backend behaves under chaos.</p>
+
+            <div class="actions">
+                <button class="test-btn" data-endpoint="users">
+                    GET /users
+                </button>
+                <button class="test-btn" data-endpoint="products">
+                    GET /products
+                </button>
+                <button class="test-btn" data-endpoint="orders">
+                    GET /orders
+                </button>
+                <button id="stress" class="danger">
+                    Send 20 Requests
+                </button>
+            </div>
+
+            <pre id="response">Waiting for a request...</pre>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Live Request Feed</h2>
+                <span class="live">● LIVE</span>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Method</th>
+                            <th>Endpoint</th>
+                            <th>Outcome</th>
+                            <th>Status</th>
+                            <th>Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            CHAOS ENGINE — ENGINEER FAILURE. BUILD RESILIENCE.
+        </footer>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
