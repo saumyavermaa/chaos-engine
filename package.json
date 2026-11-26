@@ -40,5 +40,13 @@
     "dashboard",
     "bin",
     "examples"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saumyavermaa/chaos-engine.git"
+  },
+  "homepage": "https://github.com/saumyavermaa/chaos-engine#readme",
+  "bugs": {
+    "url": "https://github.com/saumyavermaa/chaos-engine/issues"
+  }
 }
